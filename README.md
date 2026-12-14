@@ -22,7 +22,7 @@ dataset (1.5 GB, downloaded automatically) are handled for you.
 ### Linux / macOS (terminal)
 
 ```bash
-git clone https://github.com/your-org/cpazmal-practicals.git
+git clone https://github.com/AIRS4MC/cpazmal-practicals.git
 cd cpazmal-practicals
 printf "HOST_UID=%s\nHOST_GID=%s\n" "$(id -u)" "$(id -g)" > .env     # Linux only, once (skip on macOS)
 docker compose up --build
