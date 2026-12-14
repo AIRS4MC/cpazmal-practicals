@@ -1,0 +1,25 @@
+{
+  "name": "CPAZMaL winter school",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "lab",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "student",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "python.terminal.activateEnvironment": false,
+        "jupyter.notebookFileRoot": "${workspaceFolder}",
+        "notebook.output.textLineLimit": 60
+      }
+    }
+  }
+}

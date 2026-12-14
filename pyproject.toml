@@ -1,0 +1,52 @@
+[project]
+name = "cpazmal-workshop"
+version = "1.0.0"
+description = "Hands-on practicals on X-band SAR time series of the Mont-Blanc cryosphere (CPAZMaL dataset)"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "h5py>=3.10",
+    "rasterio>=1.3.9",
+    "matplotlib>=3.8",
+    "plotly>=5.24",
+    "scikit-learn>=1.4",
+    "huggingface_hub>=0.24",
+    "jupyterlab>=4.0",
+    "ipykernel>=6.29",
+    "nbformat>=5.9",
+    "nbclient>=0.10",
+    "tqdm>=4.66",
+    "ipywidgets>=8.1",
+]
+
+[project.scripts]
+cpazmal-setup = "cpazmal_workshop.doctor:main"
+cpazmal-build-notebooks = "cpazmal_workshop.build_notebooks:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cpazmal_workshop"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# dict(...) keyword calls read better than literals for plotting/sklearn options;
+# one branch per parser state is clearer than merged conditions (SIM114).
+ignore = ["C408", "SIM114"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook sources: imports follow the warnings filter of the first cell (E402);
+# BEGIN/STUDENT solution blocks put both variants of a dict entry in one literal (F601);
+# `...` is the placeholder students fill in (PIE790); zip(a[:-1], a[1:]) is kept
+# as the explicit form for students (RUF007).
+"notebooks_src/*" = ["E402", "F601", "PIE790", "RUF007"]
+# The self-test battery reports any failure instead of crashing.
+"src/cpazmal_workshop/doctor.py" = ["BLE001"]

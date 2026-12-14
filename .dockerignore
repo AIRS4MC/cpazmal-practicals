@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+**/__pycache__
+**/.ipynb_checkpoints
+data/*
+!data/.gitkeep
+*.zip
+dist
+docs/*.pdf

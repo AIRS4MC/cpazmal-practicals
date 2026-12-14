@@ -1,0 +1,35 @@
+# CPAZMaL winter-school practicals - Docker Compose
+#
+#   cp .env.example .env          (Linux: put your own HOST_UID / HOST_GID in it)
+#   docker compose build
+#   docker compose up             then open the URL printed in the terminal
+#
+# The whole project folder is bind-mounted on /workspace: your notebooks, the dataset (./data) and the
+# caches stay on the host and survive container removal. The Python environment lives in the image (/opt/venv).
+name: cpazmal
+
+services:
+  lab:
+    image: cpazmal-workshop:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USER_UID: "${HOST_UID:-1001}"
+        USER_GID: "${HOST_GID:-1001}"
+    container_name: cpazmal-lab
+    init: true
+    # JupyterLab is reachable from this machine only (not from the network)
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+    environment:
+      JUPYTER_TOKEN: "${JUPYTER_TOKEN:-cpazmal}"
+      JUPYTER_PORT: "${JUPYTER_PORT:-8888}"
+      PYTHONPATH: /workspace/src
+    user: "0:0"
+    volumes:
+      - .:/workspace
+      - /data/cpazmal-data:/opt/venv/lib/python3.11/data
+      - /data/cpazmal-data:/workspace/data
+    working_dir: /workspace
+    command: ["serve"]
